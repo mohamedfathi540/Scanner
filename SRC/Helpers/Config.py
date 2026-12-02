@@ -27,6 +27,7 @@ class settings (BaseSettings):
     OPENAI_BASE_URL : Optional[str] = None
     COHERE_API_KEY : Optional[str] = None
     GEMINI_API_KEY : Optional[str] = None
+    GEMINI_API_KEYS : Optional[str] = None  # Comma-separated list of Gemini API keys for rotation
     GEMINI_API_VERSION : str = "v1"
     LLAMA_CLOUD_API_KEY : Optional[str] = None
     OLLAMA_BASE_URL : Optional[str] = None

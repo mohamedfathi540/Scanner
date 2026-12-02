@@ -16,9 +16,15 @@ class OCRProviderFactory:
 
 
         if provider == OCREnums.GEMINI.value:
+            # Support multiple API keys for rotation (comma-separated)
+            api_keys_str = getattr(self.config, "GEMINI_API_KEYS", None)
+            api_keys = None
+            if api_keys_str:
+                api_keys = [k.strip() for k in api_keys_str.split(",") if k.strip()]
             return GeminiOCRProvider(
                 api_key=getattr(self.config, "GEMINI_API_KEY", None),
                 model_id=getattr(self.config, "OCR_MODEL_ID", "gemini-2.0-flash"),
+                api_keys=api_keys,
             )
 
         if provider == OCREnums.OPENAI.value:
